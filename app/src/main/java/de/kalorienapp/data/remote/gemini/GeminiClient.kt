@@ -288,6 +288,9 @@ Lies die Werte GENAU so ab, wie sie gedruckt sind – nichts schätzen. Gib gena
 name = Produktname, falls auf dem Foto lesbar, sonst „Produkt (Etikett)“.
 Werte immer PRO 100 g bzw. PRO 100 ml (Spalte „pro 100 g/ml“; gibt es nur „pro Portion“, rechne mit der angegebenen
 Portionsgröße auf 100 um). unit = ml bei Getränken („100 ml“), sonst g. amount = angegebene Portionsgröße, sonst 100.
+Gibt es NUR Werte „pro Portion/Tagesdosis/Riegel/Kapsel …“ OHNE Gewicht in g/ml (z. B. „pro Tagesdosis (2 Kapseln)“):
+dann NICHT umrechnen, sondern unit = portion, amount = 1, alle Werte genau wie gedruckt für diese eine Portion,
+und die Portion in Klammern an den Namen hängen (z. B. „Omega-3 Forte (2 Kapseln)“).
 Energie in kcal (nicht kJ). Salz in g. Steht ein Wert nicht auf dem Etikett: null (Hauptwerte dann 0).
 Vitamine und Mineralstoffe nur, wenn sie auf dem Etikett stehen (umgerechnet in die Einheit aus dem Feldnamen), sonst null.
 Ist keine Nährwerttabelle zu sehen, gib eine leere Liste zurück.
@@ -312,7 +315,7 @@ Beschreibung: """
                 putJsonObject("amount") { put("type", "NUMBER") }
                 putJsonObject("unit") {
                     put("type", "STRING")
-                    putJsonArray("enum") { add("g"); add("ml") }
+                    putJsonArray("enum") { add("g"); add("ml"); add("portion") }
                 }
                 FIELD_ORDER.drop(3).forEach { field ->
                     putJsonObject(field) {
@@ -400,10 +403,17 @@ internal object GeminiResponseParser {
 
     private fun parseFood(item: JsonObject, source: EntrySource): FoodDraft? {
         val name = item.string("name") ?: return null
+        val unit = when (item.string("unit")?.lowercase()) {
+            "ml" -> AmountUnit.MILLILITER
+            "portion" -> AmountUnit.PORTION
+            else -> AmountUnit.GRAM
+        }
+        val amount = item.number("amount")?.takeIf { it > 0 }
         return FoodDraft(
                 name = name,
-                amount = item.number("amount")?.takeIf { it > 0 },
-                unit = if (item.string("unit")?.lowercase() == "ml") AmountUnit.MILLILITER else AmountUnit.GRAM,
+                // Portion: Anzahl Portionen → intern ×100 (Werte gelten pro 1 Portion)
+                amount = if (unit == AmountUnit.PORTION) unit.stored(amount ?: 1.0) else amount,
+                unit = unit,
                 per100 = Nutrients(
                     kcal = item.nonNegative("kcal") ?: 0.0,
                     fatG = item.nonNegative("fat") ?: 0.0,

@@ -330,7 +330,7 @@ private fun ImportPreview(items: List<MealPlanItem>, onRemove: (MealPlanItem) ->
                                 Text(
                                     stringResource(
                                         R.string.proposal_item_summary,
-                                        item.amount.format(1).trimDecimalZero(),
+                                        item.unit.shown(item.amount).format(1).trimDecimalZero(),
                                         stringResource(item.unit.labelRes),
                                         item.nutrients.kcal.format(),
                                     ),

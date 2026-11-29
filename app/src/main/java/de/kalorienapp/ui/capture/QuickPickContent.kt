@@ -174,7 +174,7 @@ private fun QuickPickRow(
     val kcal = per100.per100ToAmount(amount).kcal
     val summary = stringResource(
         R.string.proposal_item_summary,
-        amount.format(1).trimDecimalZero(),
+        unit.shown(amount).format(1).trimDecimalZero(),
         stringResource(unit.labelRes),
         kcal.format(),
     )

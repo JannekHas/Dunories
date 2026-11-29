@@ -50,6 +50,7 @@ import de.kalorienapp.domain.model.FoodEntry
 import de.kalorienapp.ui.AppViewModelProvider
 import de.kalorienapp.ui.components.GlassCard
 import de.kalorienapp.ui.components.format
+import de.kalorienapp.ui.components.amountText
 import de.kalorienapp.ui.components.labelRes
 import de.kalorienapp.ui.components.neonChipColors
 import de.kalorienapp.ui.food.trimDecimalZero
@@ -213,7 +214,7 @@ private fun RankedEntryRow(ranked: RankedEntry, nutrient: RankedNutrient, onClic
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(entry.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    val amount = entry.amount?.let { "${it.format(1).trimDecimalZero()} ${stringResource(entry.unit.labelRes)} · " }.orEmpty()
+                    val amount = entry.amount?.let { "${amountText(it, entry.unit)} · " }.orEmpty()
                     Text(
                         amount + stringResource(entry.mealType.labelRes),
                         style = MaterialTheme.typography.bodySmall,

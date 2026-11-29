@@ -226,7 +226,7 @@ private fun ProposalItemCard(
     val dish = item.dish
     val total = item.totalNutrients()
     val name = dish?.name ?: form.name
-    val amount = if (dish != null) dish.totalAmount.takeIf { it > 0 } else form.amountValue
+    val amount = if (dish != null) dish.totalAmount.takeIf { it > 0 } else form.shownAmount
     val unitRes = (dish?.unit ?: form.unit).labelRes
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(

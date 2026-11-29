@@ -36,6 +36,8 @@ class BarcodeCommunityClient(
 
     /** Etikett-Werte für einen unbekannten Barcode melden (fire and forget). */
     fun submit(barcode: String, name: String, unit: AmountUnit, per100: Nutrients) {
+        // Portionswerte passen nicht in die Sammlung (dort immer pro 100 g/ml)
+        if (unit == AmountUnit.PORTION) return
         scope.launch {
             val h = headers() ?: return@launch
             val json = buildJsonObject {

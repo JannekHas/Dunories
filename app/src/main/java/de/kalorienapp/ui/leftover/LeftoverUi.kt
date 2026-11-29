@@ -260,7 +260,7 @@ fun TakeLeftoverDialog(
 fun LeftoverInfo(leftover: Leftover, modifier: Modifier = Modifier) {
     val info = stringResource(
         R.string.leftover_info,
-        leftover.amount.format(),
+        leftover.unit.shown(leftover.amount).format(1).removeSuffix(",0"),
         stringResource(leftover.unit.labelRes),
         entryValueText(leftover.nutrients, leftover.source.isEstimate),
         when (Leftovers.daysOpen(leftover, LocalDate.now())) {

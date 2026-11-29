@@ -406,7 +406,7 @@ fun TodayScreen(
             // Eigener Scope: das Zurücksetzen der Meldung darf die Snackbar nicht abbrechen
             scope.launch {
                 snackbarHostState.currentSnackbarData?.dismiss()
-                val amount = notice.merged.amount?.format(1)?.removeSuffix(",0").orEmpty()
+                val amount = notice.merged.amount?.let { notice.merged.unit.shown(it).format(1).removeSuffix(",0") }.orEmpty()
                 val result = snackbarHostState.showSnackbar(
                     message = mergedMessage.format(notice.merged.name, amount, mergedUnits[notice.merged.unit]),
                     actionLabel = undoLabel,
@@ -1344,11 +1344,11 @@ internal fun entrySubtitle(entry: FoodEntry): String {
     val n = entry.nutrients
     val unit = stringResource(entry.unit.labelRes)
     if (LocalProteinOnly.current) {
-        val amount = entry.amount?.let { stringResource(R.string.amount_with_unit, it.format(), unit) }.orEmpty()
+        val amount = entry.amount?.let { stringResource(R.string.amount_with_unit, entry.unit.shown(it).format(1).removeSuffix(",0"), unit) }.orEmpty()
         return if (entry.isDish) stringResource(R.string.entry_dish_prefix, entry.components.size, amount).trimEnd(' ', '·') else amount
     }
     val macros = stringResource(R.string.entry_macros, n.proteinG.format(), n.carbsG.format(), n.fatG.format())
-    val line = entry.amount?.let { stringResource(R.string.entry_amount_prefix, it.format(), unit, macros) } ?: macros
+    val line = entry.amount?.let { stringResource(R.string.entry_amount_prefix, entry.unit.shown(it).format(1).removeSuffix(",0"), unit, macros) } ?: macros
     // Gericht: „2 Zutaten · 450 g · P …“
     return if (entry.isDish) stringResource(R.string.entry_dish_prefix, entry.components.size, line) else line
 }

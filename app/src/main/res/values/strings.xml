@@ -20,6 +20,9 @@
     <string name="unit_kg">kg</string>
     <string name="unit_g">g</string>
     <string name="unit_ml">ml</string>
+    <string name="unit_portion">Port.</string>
+    <string name="unit_portion_chip">Portion</string>
+    <string name="entry_per_portion">Nährwerte pro Portion</string>
     <string name="unit_kcal">kcal</string>
     <string name="unit_g_per_kg">g/kg</string>
     <string name="kcal_value">%1$s kcal</string>
@@ -863,6 +866,7 @@
     <string name="quick_combo_summary">%1$s · %2$s kcal</string>
     <string name="quick_remove_combo">Kombi löschen</string>
     <!-- Vitamine & Mineralstoffe -->
+    <string name="micros_section_portion">Vitamine, Mineralstoffe &amp; Weitere pro Portion (optional)</string>
     <string name="micros_section">Vitamine, Mineralstoffe &amp; Weitere pro 100 %1$s (optional)</string>
     <string name="micros_per_serving">Vitamine, Mineralstoffe &amp; Weitere pro Portion</string>
     <string name="micros_stats_hint">Balken: Anteil am DGE-Tageswert. Es zählen nur Lebensmittel mit Angaben (KI, Barcode oder selbst eingetragen) – die echte Zufuhr ist meist etwas höher.</string>

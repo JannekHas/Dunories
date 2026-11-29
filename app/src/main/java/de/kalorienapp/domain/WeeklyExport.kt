@@ -75,7 +75,9 @@ object WeeklyExport {
     /** „Haferflocken, 60 g: 225 kcal · Fett 4 g (ges. 0,7) · KH 35 g (Zucker 0,6) · Ballaststoffe 6 g · Eiweiß 8 g · Salz 0,01 g“ */
     internal fun line(entry: FoodEntry): String {
         val n = entry.nutrients
-        val amount = entry.amount?.let { ", ${it.fmt(1)} ${if (entry.unit == AmountUnit.MILLILITER) "ml" else "g"}" }.orEmpty()
+        val amount = entry.amount?.let {
+            ", ${entry.unit.shown(it).fmt(1)} ${when (entry.unit) { AmountUnit.MILLILITER -> "ml"; AmountUnit.PORTION -> "Portion(en)"; else -> "g" }}"
+        }.orEmpty()
         val parts = mutableListOf("${n.kcal.roundToInt()} kcal")
         parts += "Fett ${n.fatG.fmt(1)} g" + (n.saturatedFatG?.let { " (ges. ${it.fmt(1)})" } ?: "")
         parts += "KH ${n.carbsG.fmt(1)} g" + (n.sugarG?.let { " (Zucker ${it.fmt(1)})" } ?: "")

@@ -534,7 +534,7 @@ private fun PlanMealCard(
                             Text(item.name, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
                             val amount = stringResource(
                                 R.string.proposal_item_summary,
-                                item.amount.format(1).trimDecimalZero(),
+                                item.unit.shown(item.amount).format(1).trimDecimalZero(),
                                 stringResource(item.unit.labelRes),
                                 item.nutrients.kcal.format(),
                             )

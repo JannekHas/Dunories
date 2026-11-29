@@ -33,7 +33,21 @@ enum class EntrySource {
     fun afterNutrientEdit(): EntrySource = if (isEstimate) MANUAL else this
 }
 
-enum class AmountUnit { GRAM, MILLILITER }
+/**
+ * Einheit der Menge. [PORTION] (Etikett nur „pro Tagesdosis/Portion“, Nov. 2026): Nährwerte gelten pro 1 Portion.
+ * Damit alle Rechnungen „pro 100“ gleich bleiben, zählt eine Portion intern wie 100 ([perShown]); angezeigt
+ * und eingegeben wird die Anzahl Portionen ([shown] / [stored]).
+ */
+enum class AmountUnit {
+    GRAM, MILLILITER, PORTION;
+
+    /** Interne Menge je angezeigter Einheit. */
+    val perShown: Double get() = if (this == PORTION) 100.0 else 1.0
+
+    fun shown(stored: Double): Double = stored / perShown
+
+    fun stored(shown: Double): Double = shown * perShown
+}
 
 /**
  * Ein gegessener Eintrag. Nährwerte sind Absolutwerte für die angegebene Menge

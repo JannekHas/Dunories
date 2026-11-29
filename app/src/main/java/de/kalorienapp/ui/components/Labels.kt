@@ -1,6 +1,8 @@
 package de.kalorienapp.ui.components
 
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import de.kalorienapp.R
 import de.kalorienapp.domain.model.AmountUnit
 import de.kalorienapp.domain.model.Goal
@@ -44,7 +46,13 @@ val AmountUnit.labelRes: Int
     get() = when (this) {
         AmountUnit.GRAM -> R.string.unit_g
         AmountUnit.MILLILITER -> R.string.unit_ml
+        AmountUnit.PORTION -> R.string.unit_portion
     }
+
+/** Menge mit Einheit für die Anzeige, z. B. „150 g“ oder „1 Port.“ (Portionen intern ×100). */
+@Composable
+fun amountText(amount: Double, unit: AmountUnit): String =
+    "${unit.shown(amount).format(1).removeSuffix(",0")} ${stringResource(unit.labelRes)}"
 
 @get:StringRes
 val MealType.labelRes: Int

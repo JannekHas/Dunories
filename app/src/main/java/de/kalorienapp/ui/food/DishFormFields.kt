@@ -129,7 +129,7 @@ private fun DishPartCard(
                     Text(
                         stringResource(
                             R.string.proposal_item_summary,
-                            form.amountValue!!.format(1).trimDecimalZero(),
+                            form.shownAmount!!.format(1).trimDecimalZero(),
                             stringResource(form.unit.labelRes),
                             total.kcal.format(),
                         ),

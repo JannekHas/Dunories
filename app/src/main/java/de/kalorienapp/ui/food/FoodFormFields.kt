@@ -79,13 +79,13 @@ fun FoodFormFields(
                 FilterChip(
                     selected = unit == form.unit,
                     onClick = { onChange(form.copy(unit = unit)) },
-                    label = { Text(stringResource(unit.labelRes)) },
+                    label = { Text(stringResource(if (unit == AmountUnit.PORTION) R.string.unit_portion_chip else unit.labelRes)) },
                     colors = neonChipColors(),
                 )
             }
         }
         Text(
-            stringResource(R.string.entry_per_100, unitLabel),
+            if (form.unit == AmountUnit.PORTION) stringResource(R.string.entry_per_portion) else stringResource(R.string.entry_per_100, unitLabel),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(top = 8.dp),
         )
@@ -104,7 +104,7 @@ fun FoodFormFields(
             )
         }
         MicroFields(form, onChange, unitLabel)
-        TotalCard(form.amountValue, unitLabel, form.totalNutrients())
+        TotalCard(form.shownAmount, unitLabel, form.totalNutrients())
     }
 }
 
@@ -162,7 +162,7 @@ private fun MicroFields(form: FoodForm, onChange: (FoodForm) -> Unit, unitLabel:
             modifier = Modifier.fillMaxWidth().clickable { open = !open }.padding(vertical = 4.dp),
         ) {
             Text(
-                stringResource(R.string.micros_section, unitLabel),
+                if (form.unit == AmountUnit.PORTION) stringResource(R.string.micros_section_portion) else stringResource(R.string.micros_section, unitLabel),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f),
             )

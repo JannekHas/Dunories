@@ -26,7 +26,11 @@ data class FoodForm(
     /** Vitamine/Mineralstoffe pro 100 g/ml (optional). */
     val micros: Map<Micro, String> = emptyMap(),
 ) {
-    val amountValue: Double? get() = amount.parseDecimal()?.takeIf { it > 0 }
+    /** Menge intern (Portionen ×100, siehe [AmountUnit.perShown]) – für alle Rechnungen. */
+    val amountValue: Double? get() = shownAmount?.let(unit::stored)
+
+    /** Menge wie eingegeben (g, ml oder Anzahl Portionen). */
+    val shownAmount: Double? get() = amount.parseDecimal()?.takeIf { it > 0 }
     val amountError get() = amount.isNotBlank() && amountValue == null
 
     fun value(field: NutrientField): String = per100[field].orEmpty()
@@ -72,7 +76,7 @@ data class FoodForm(
     companion object {
         fun of(name: String, amount: Double?, unit: AmountUnit, per100: Nutrients) = FoodForm(
             name = name,
-            amount = amount?.toInputString() ?: "",
+            amount = amount?.let { unit.shown(it).toInputString() } ?: "",
             unit = unit,
             // 0 bzw. unbekannt bleibt ein leeres Feld – man tippt nur, was auf dem Etikett steht
             per100 = buildMap {
